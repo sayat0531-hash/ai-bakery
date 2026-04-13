@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ai Bakery — Кондитерская в Кордае</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #fdf8f4;
+  --pink: #f2a7b8;
+  --pink-light: #fde8ed;
+  --pink-deep: #e07a92;
+  --gold: #c9975a;
+  --gold-light: #f0d5b0;
+  --brown: #4a2c2a;
+  --muted: #9e7e7a;
+  --white: #ffffff;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Nunito', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--brown); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+
+/* NAV */
+nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 2.5rem; background: var(--white);
+  border-bottom: 1px solid var(--pink-light);
+  position: sticky; top: 0; z-index: 100;
+}
+.logo-wrap { display: flex; align-items: center; gap: 10px; }
+.logo-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--pink-light); display: flex; align-items: center; justify-content: center; }
+.logo-icon svg { width: 20px; height: 20px; }
+.logo-text { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--brown); }
+.logo-sub { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 1.8rem; list-style: none; }
+.nav-links a { text-decoration: none; font-size: 13px; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+.nav-links a:hover { color: var(--pink-deep); }
+.nav-btn { background: var(--pink); color: var(--white); font-size: 13px; font-weight: 600; padding: 10px 22px; border: none; border-radius: 25px; cursor: pointer; font-family: var(--font-body); transition: all 0.2s; text-decoration: none; }
+.nav-btn:hover { background: var(--pink-deep); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  padding: 5rem 2.5rem 4rem;
+  background: linear-gradient(135deg, #fff5f7 0%, var(--cream) 60%);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  max-width: 1100px; margin: 0 auto;
+}
+.hero-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--pink-light); color: var(--pink-deep); font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; margin-bottom: 1.2rem; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); font-weight: 700; line-height: 1.15; margin-bottom: 1.2rem; color: var(--brown); }
+.hero h1 em { font-style: italic; color: var(--pink-deep); }
+.hero-sub { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 2rem; font-weight: 300; max-width: 400px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-pink { background: var(--pink); color: var(--white); font-size: 14px; font-weight: 600; padding: 13px 28px; border-radius: 25px; border: none; cursor: pointer; font-family: var(--font-body); transition: all 0.2s; text-decoration: none; display: inline-block; }
+.btn-pink:hover { background: var(--pink-deep); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--pink-deep); font-size: 14px; font-weight: 600; padding: 13px 28px; border-radius: 25px; border: 2px solid var(--pink); cursor: pointer; font-family: var(--font-body); transition: all 0.2s; text-decoration: none; display: inline-block; }
+.btn-outline:hover { background: var(--pink-light); }
+.hero-visual { position: relative; }
+.cake-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cake-card { border-radius: 16px; overflow: hidden; aspect-ratio: 1; background: var(--pink-light); position: relative; }
+.cake-card.tall { grid-row: span 2; aspect-ratio: auto; }
+.cake-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 1rem; text-align: center; }
+.cake-emoji { font-size: 32px; }
+.cake-label { font-size: 11px; font-weight: 600; color: var(--pink-deep); text-transform: uppercase; letter-spacing: 0.06em; }
+.hero-stats { display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--pink-light); }
+.stat-num { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--pink-deep); line-height: 1; }
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* SECTION */
+.section { padding: 4rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+.section-center { text-align: center; }
+.section-tag { display: inline-block; font-size: 11px; font-weight: 600; color: var(--pink-deep); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.6rem; }
+.section-title { font-family: var(--font-display); font-size: clamp(26px, 4vw, 38px); font-weight: 700; color: var(--brown); line-height: 1.2; margin-bottom: 0.8rem; }
+.section-sub { color: var(--muted); font-size: 15px; font-weight: 300; line-height: 1.7; max-width: 500px; margin: 0 auto 2.5rem; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--pink-light); margin: 0; }
+
+/* CATALOG */
+.catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.cat-card { background: var(--white); border-radius: 20px; overflow: hidden; transition: transform 0.2s; border: 1px solid var(--pink-light); }
+.cat-card:hover { transform: translateY(-4px); }
+.cat-img { height: 180px; background: var(--pink-light); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
+.cat-img .big-emoji { font-size: 48px; }
+.cat-body { padding: 1.2rem; }
+.cat-name { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--brown); margin-bottom: 6px; }
+.cat-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; font-weight: 300; }
+.cat-price { font-size: 14px; font-weight: 600; color: var(--pink-deep); }
+
+/* WHY */
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.why-card { background: var(--white); border-radius: 16px; padding: 1.5rem; text-align: center; border: 1px solid var(--pink-light); }
+.why-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--pink-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 22px; }
+.why-title { font-size: 14px; font-weight: 600; color: var(--brown); margin-bottom: 6px; }
+.why-desc { font-size: 12px; color: var(--muted); line-height: 1.55; font-weight: 300; }
+
+/* HOW */
+.how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; position: relative; }
+.how-grid::before { content: ''; position: absolute; top: 28px; left: 12%; right: 12%; height: 1px; background: var(--pink-light); z-index: 0; }
+.how-step { text-align: center; position: relative; z-index: 1; }
+.how-num { width: 56px; height: 56px; border-radius: 50%; background: var(--pink); color: var(--white); font-family: var(--font-display); font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+.how-title { font-size: 14px; font-weight: 600; color: var(--brown); margin-bottom: 5px; }
+.how-desc { font-size: 12px; color: var(--muted); line-height: 1.55; font-weight: 300; }
+
+/* REVIEWS */
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.review-card { background: var(--white); border-radius: 16px; padding: 1.3rem; border: 1px solid var(--pink-light); }
+.review-stars { color: var(--gold); font-size: 14px; margin-bottom: 8px; }
+.review-text { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; font-style: italic; font-weight: 300; }
+.review-author { display: flex; align-items: center; gap: 8px; }
+.review-ava { width: 30px; height: 30px; border-radius: 50%; background: var(--pink-light); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--pink-deep); flex-shrink: 0; }
+.review-name { font-size: 13px; font-weight: 600; color: var(--brown); }
+.review-date { font-size: 11px; color: var(--muted); }
+
+/* ORDER FORM */
+.order-section { background: linear-gradient(135deg, #fff0f3 0%, #fdf5f0 100%); padding: 4rem 2.5rem; }
+.order-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+.form-card { background: var(--white); border-radius: 24px; padding: 2rem; border: 1px solid var(--pink-light); margin-top: 2rem; text-align: left; }
+.field { margin-bottom: 14px; }
+label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
+input, textarea, select { width: 100%; background: var(--cream); border: 1.5px solid var(--pink-light); border-radius: 12px; color: var(--brown); font-family: var(--font-body); font-size: 14px; padding: 11px 14px; outline: none; transition: border 0.2s; }
+input:focus, textarea:focus, select:focus { border-color: var(--pink); }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+textarea { resize: vertical; min-height: 80px; }
+select { -webkit-appearance: none; }
+select option { background: var(--white); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn-pink-full { width: 100%; padding: 14px; background: var(--pink); color: var(--white); border: none; border-radius: 25px; font-family: var(--font-display); font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-top: 4px; font-style: italic; }
+.btn-pink-full:hover { background: var(--pink-deep); transform: translateY(-1px); }
+.success-msg { display: none; background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px; padding: 1rem; text-align: center; color: #166534; font-size: 14px; margin-top: 1rem; }
+
+/* CONTACTS */
+.contacts-wrap { background: var(--white); border-radius: 24px; padding: 2rem; border: 1px solid var(--pink-light); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.contact-item { margin-bottom: 1.2rem; }
+.contact-label { font-size: 11px; font-weight: 600; color: var(--pink-deep); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.contact-value { font-size: 15px; font-weight: 500; color: var(--brown); }
+.contact-value a { color: var(--brown); text-decoration: none; }
+.contact-value a:hover { color: var(--pink-deep); }
+.map-box { background: var(--pink-light); border-radius: 16px; height: 200px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: var(--muted); font-size: 13px; }
+
+/* WA FLOAT */
+.wa-float { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200; background: #25D366; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 16px rgba(37,211,102,0.35); transition: transform 0.2s; }
+.wa-float:hover { transform: scale(1.08); }
+.wa-float svg { width: 28px; height: 28px; fill: white; }
+
+/* FOOTER */
+footer { background: var(--brown); color: rgba(255,255,255,0.7); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--white); font-style: italic; }
+.footer-text { font-size: 12px; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 12px; transition: color 0.2s; }
+.footer-links a:hover { color: var(--pink); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.2rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 3rem 1.2rem; }
+  .hero-visual { display: none; }
+  .hero-stats { flex-wrap: wrap; gap: 1.2rem; }
+  .section { padding: 3rem 1.2rem; }
+  .catalog-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .how-grid { grid-template-columns: 1fr 1fr; }
+  .how-grid::before { display: none; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .contacts-wrap { grid-template-columns: 1fr; }
+  .row2 { grid-template-columns: 1fr; }
+  .order-section { padding: 3rem 1.2rem; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; padding: 1.5rem; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- WA кнопка -->
+<a class="wa-float" href="https://wa.me/77002710201" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e07a92" stroke-width="1.5"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5" stroke="#e07a92" stroke-width="1.5"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">Ai Bakery</div>
+      <div class="logo-sub">Кондитерская · Кордай</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#catalog">Каталог</a></li>
+    <li><a href="#how">Как заказать</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <a class="nav-btn" href="#order">Заказать торт</a>
+</nav>
+
+<!-- HERO -->
+<div style="background: linear-gradient(135deg,#fff5f7 0%,var(--cream) 100%);">
+  <div class="hero">
+    <div>
+      <div class="hero-tag">🎂 Торты на заказ · Кордай</div>
+      <h1>Торты с душой<br>для <em>особых</em><br>моментов</h1>
+      <p class="hero-sub">Качественные и натуральные продукты. Оформление любой сложности — от классики до авторских дизайнов.</p>
+      <div class="hero-btns">
+        <a class="btn-pink" href="#order">Заказать торт</a>
+        <a class="btn-outline" href="#catalog">Посмотреть работы</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">302</div><div class="stat-label">работы в портфолио</div></div>
+        <div><div class="stat-num">2880</div><div class="stat-label">довольных клиентов</div></div>
+        <div><div class="stat-num">5★</div><div class="stat-label">средний отзыв</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cake-grid">
+        <div class="cake-card tall" style="background: linear-gradient(135deg,#fde8ed,#f9d0db);">
+          <div class="cake-placeholder">
+            <div class="cake-emoji">🎂</div>
+            <div class="cake-label">Свадебные торты</div>
+          </div>
+        </div>
+        <div class="cake-card" style="background: linear-gradient(135deg,#e8f4fd,#d0e8f9);">
+          <div class="cake-placeholder">
+            <div class="cake-emoji">🎁</div>
+            <div class="cake-label">На день рождения</div>
+          </div>
+        </div>
+        <div class="cake-card" style="background: linear-gradient(135deg,#f0fde8,#d9f0c8);">
+          <div class="cake-placeholder">
+            <div class="cake-emoji">🧁</div>
+            <div class="cake-label">Капкейки</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CATALOG -->
+<div class="section" id="catalog">
+  <div class="section-center">
+    <div class="section-tag">Каталог</div>
+    <div class="section-title">Что мы делаем</div>
+    <p class="section-sub">Каждое изделие создаётся вручную с любовью и вниманием к деталям.</p>
+  </div>
+  <div class="catalog-grid">
+    <div class="cat-card">
+      <div class="cat-img" style="background: linear-gradient(135deg,#fde8ed,#f9c8d5);">
+        <div class="big-emoji">🎂</div>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Торты на заказ</div>
+        <div class="cat-desc">Классические, свадебные, детские, корпоративные. Любой дизайн и сложность оформления.</div>
+        <div class="cat-price">от 8 000 ₸</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background: linear-gradient(135deg,#f5e8fd,#e5c8f9);">
+        <div class="big-emoji">🍰</div>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Бенто-торты</div>
+        <div class="cat-desc">Миниатюрные торты для личных поздравлений. Умещаются в маленькую коробочку — трогательный подарок.</div>
+        <div class="cat-price">от 4 500 ₸</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background: linear-gradient(135deg,#fdf5e8,#f9e5c8);">
+        <div class="big-emoji">🧁</div>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Капкейки</div>
+        <div class="cat-desc">Нежные капкейки с различными начинками и кремом. Отлично для корпоративов и детских праздников.</div>
+        <div class="cat-price">от 500 ₸/шт</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background: linear-gradient(135deg,#e8fdf0,#c8f9d8);">
+        <div class="big-emoji">🍓</div>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Клубника в шоколаде</div>
+        <div class="cat-desc">Свежая клубника в бельгийском шоколаде. Идеальный подарок или дополнение к торту.</div>
+        <div class="cat-price">от 3 000 ₸</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background: linear-gradient(135deg,#e8effe,#c8d5f9);">
+        <div class="big-emoji">🎀</div>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Пирожные</div>
+        <div class="cat-desc">Макаруны, эклеры, пирожные на любой вкус. Красивая упаковка для подарка.</div>
+        <div class="cat-price">от 600 ₸/шт</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background: linear-gradient(135deg,#fde8f5,#f9c8e8);">
+        <div class="big-emoji">💝</div>
+      </div>
+      <div class="cat-body">
+        <div class="cat-name">Тематические торты</div>
+        <div class="cat-desc">Детские, гендер-пати, юбилейные — любой тематики и сложности по вашему пожеланию.</div>
+        <div class="cat-price">от 10 000 ₸</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- WHY -->
+<div style="background: #fff8fa; padding: 1px 0;">
+  <div class="section">
+    <div class="section-center">
+      <div class="section-tag">Наши преимущества</div>
+      <div class="section-title">Почему выбирают нас</div>
+      <p class="section-sub" style="margin-bottom:2rem"></p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🌿</div>
+        <div class="why-title">Натуральные продукты</div>
+        <div class="why-desc">Только качественные и свежие ингредиенты. Без искусственных красителей.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">✨</div>
+        <div class="why-title">Любая сложность</div>
+        <div class="why-desc">От простого торта до сложных многоярусных конструкций с декором.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <div class="why-title">Работаем по фото</div>
+        <div class="why-desc">Присылаете референс — воплощаем вашу идею в жизнь точно по образцу.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🚗</div>
+        <div class="why-title">Доставка по Кордаю</div>
+        <div class="why-desc">Привезём торт прямо к вашему празднику в целости и сохранности.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- HOW -->
+<div class="section" id="how">
+  <div class="section-center">
+    <div class="section-tag">Процесс</div>
+    <div class="section-title">Как заказать торт</div>
+    <p class="section-sub">Всего 4 простых шага до вашего идеального торта.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <div class="how-title">Пишите нам</div>
+      <div class="how-desc">В WhatsApp или через форму на сайте. Опишите пожелания.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <div class="how-title">Обсуждаем детали</div>
+      <div class="how-desc">Дизайн, вкус, размер, дата. Согласовываем всё до копейки.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <div class="how-title">Вносите предоплату</div>
+      <div class="how-desc">50% предоплата через Kaspi для подтверждения заказа.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">4</div>
+      <div class="how-title">Получаете торт</div>
+      <div class="how-desc">Самовывоз или доставка. Радуетесь вместе с близкими!</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- REVIEWS -->
+<div style="background: #fff8fa; padding: 1px 0;">
+  <div class="section" id="reviews">
+    <div class="section-center">
+      <div class="section-tag">Отзывы</div>
+      <div class="section-title">Что говорят клиенты</div>
+      <p class="section-sub" style="margin-bottom:2rem">Более 2880 счастливых клиентов в Кордае и области.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Торт на любой вкус и самое сложное оформление сделает на высшем уровне! Однозначно ЛУЧШАЯ! Всем рекомендую!"</div>
+        <div class="review-author">
+          <div class="review-ava">ЖС</div>
+          <div><div class="review-name">Жадила С.</div><div class="review-date">Instagram · 2023</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Заказывала на день рождения мужа — как всегда всё было безупречно! Торт получился невероятным, муж был в восторге."</div>
+        <div class="review-author">
+          <div class="review-ava">АК</div>
+          <div><div class="review-name">Айгерим К.</div><div class="review-date">Instagram · 2024</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Очень красивые торты, вкусные и натуральные. Уже третий раз заказываю — качество всегда на уровне. Спасибо Айданочке!"</div>
+        <div class="review-author">
+          <div class="review-ava">МН</div>
+          <div><div class="review-name">Мадина Н.</div><div class="review-date">WhatsApp отзыв</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER -->
+<div class="order-section" id="order">
+  <div class="order-inner">
+    <div class="section-tag">Заказ</div>
+    <div class="section-title" style="font-family:var(--font-display)">Заказать торт</div>
+    <p style="color:var(--muted);font-size:14px;font-weight:300;line-height:1.7;margin-top:0.5rem">Заполните форму — мы свяжемся с вами в WhatsApp в течение часа</p>
+    <div class="form-card">
+      <div class="row2">
+        <div class="field">
+          <label>Ваше имя</label>
+          <input type="text" id="oname" placeholder="Айгерим">
+        </div>
+        <div class="field">
+          <label>WhatsApp</label>
+          <input type="tel" id="ophone" placeholder="+7 700 ...">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Тип изделия</label>
+          <select id="otype">
+            <option value="">Выберите...</option>
+            <option>Торт на заказ</option>
+            <option>Бенто-торт</option>
+            <option>Капкейки</option>
+            <option>Клубника в шоколаде</option>
+            <option>Пирожные</option>
+            <option>Тематический торт</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Дата праздника</label>
+          <input type="date" id="odate">
+        </div>
+      </div>
+      <div class="field">
+        <label>Пожелания по дизайну</label>
+        <textarea id="owish" placeholder="Опишите желаемый дизайн, вкус, количество человек..."></textarea>
+      </div>
+      <button class="btn-pink-full" onclick="submitOrder()">Отправить заявку 🎂</button>
+      <div class="success-msg" id="successMsg">
+        Спасибо! Мы получили вашу заявку и свяжемся с вами в WhatsApp в течение часа. 💕
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACTS -->
+<div class="section" id="contacts">
+  <div class="section-center">
+    <div class="section-tag">Контакты</div>
+    <div class="section-title">Как нас найти</div>
+    <p class="section-sub" style="margin-bottom:2rem"></p>
+  </div>
+  <div class="contacts-wrap">
+    <div>
+      <div class="contact-item">
+        <div class="contact-label">Адрес</div>
+        <div class="contact-value">г. Кордай, ул. Толе би 29а<br><span style="font-size:13px;color:var(--muted)">рядом с аптекой «Бекжан»</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">WhatsApp / Телефон</div>
+        <div class="contact-value"><a href="tel:+77002710201">+7 700 271 02 01</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value"><a href="https://instagram.com/ai.bakery.korday" target="_blank">@ai.bakery.korday</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Режим работы</div>
+        <div class="contact-value" style="font-size:14px">Ежедневно · 9:00 — 21:00<br><span style="font-size:13px;color:var(--muted)">Заказы принимаем за 2–3 дня</span></div>
+      </div>
+    </div>
+    <div class="map-box">
+      <div style="font-size:32px">📍</div>
+      <div style="font-weight:600;color:var(--brown)">Кордай, ул. Толе би 29а</div>
+      <div>рядом с аптекой «Бекжан»</div>
+      <a href="https://2gis.kz" target="_blank" style="margin-top:8px;background:var(--pink);color:white;padding:8px 20px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:600">Открыть в 2GIS</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ai Bakery</div>
+  <div class="footer-text">© 2025 Ai Bakery · Кондитерская в Кордае</div>
+  <div class="footer-links">
+    <a href="https://instagram.com/ai.bakery.korday" target="_blank">Instagram</a>
+    <a href="https://wa.me/77002710201" target="_blank">WhatsApp</a>
+    <a href="#order">Заказать</a>
+  </div>
+</footer>
+
+<script>
+function submitOrder() {
+  const name = document.getElementById('oname').value.trim();
+  const phone = document.getElementById('ophone').value.trim();
+  const type = document.getElementById('otype').value;
+  if (!name || !phone) { alert('Введите имя и номер WhatsApp'); return; }
+  if (!type) { alert('Выберите тип изделия'); return; }
+  const msg = document.getElementById('successMsg');
+  msg.style.display = 'block';
+  msg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+const d = new Date();
+const pad = n => n.toString().padStart(2,'0');
+document.getElementById('odate').min = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+</script>
+</body>
+</html>
